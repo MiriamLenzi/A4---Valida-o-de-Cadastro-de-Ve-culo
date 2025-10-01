@@ -1,0 +1,73 @@
+@model FleetApp.ViewModels.VeiculoViewModel
+@{
+    ViewData["Title"] = "Cadastro de Veículo";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+@if (TempData["ok"] != null)
+{
+    <div class="alert alert-success">@TempData["ok"]</div>
+}
+
+<form asp-action="Create" method="post" novalidate>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Placa" class="form-label"></label>
+        <input asp-for="Placa" class="form-control" maxlength="7" style="text-transform:uppercase" />
+        <span asp-validation-for="Placa" class="text-danger"></span>
+        <small class="text-muted">Ex.: ABC1D23</small>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Renavam" class="form-label"></label>
+        <input asp-for="Renavam" class="form-control" maxlength="11" />
+        <span asp-validation-for="Renavam" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Chassi" class="form-label"></label>
+        <input asp-for="Chassi" class="form-control" maxlength="17" style="text-transform:uppercase" />
+        <span asp-validation-for="Chassi" class="text-danger"></span>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="AnoFabricacao" class="form-label"></label>
+            <input asp-for="AnoFabricacao" class="form-control" />
+            <span asp-validation-for="AnoFabricacao" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="AnoModelo" class="form-label"></label>
+            <input asp-for="AnoModelo" class="form-control" />
+            <span asp-validation-for="AnoModelo" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="TipoCombustivel" class="form-label"></label>
+            <select asp-for="TipoCombustivel" class="form-select" asp-items="Html.GetEnumSelectList<FleetApp.ViewModels.TipoCombustivel>()">
+                <option value="">-- selecione --</option>
+            </select>
+            <span asp-validation-for="TipoCombustivel" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ValorSeguro" class="form-label"></label>
+        <input asp-for="ValorSeguro" class="form-control" />
+        <span asp-validation-for="ValorSeguro" class="text-danger"></span>
+        <small class="text-muted">Obrigatório se AnoModelo &gt; 2010 (mínimo 500).</small>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NomeProprietario" class="form-label"></label>
+        <input asp-for="NomeProprietario" class="form-control" />
+        <span asp-validation-for="NomeProprietario" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
